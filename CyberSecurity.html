@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>File Encryption & Decryption</title>
+</head>
+<body>
+
+<h2>Simple Encryption & Decryption</h2>
+
+<textarea id="text" placeholder="Enter text here"></textarea><br><br>
+
+<input type="number" id="key" placeholder="Enter key (number)"><br><br>
+
+<button onclick="encrypt()">Encrypt</button>
+<button onclick="decrypt()">Decrypt</button>
+
+<h3>Result:</h3>
+<p id="result"></p>
+
+<script>
+function encrypt() {
+    let text = document.getElementById("text").value;
+    let key = parseInt(document.getElementById("key").value);
+    let result = "";
+
+    for (let i = 0; i < text.length; i++) {
+        result += String.fromCharCode(text.charCodeAt(i) + key);
+    }
+
+    document.getElementById("result").innerText = result;
+}
+
+function decrypt() {
+    let text = document.getElementById("text").value;
+    let key = parseInt(document.getElementById("key").value);
+    let result = "";
+
+    for (let i = 0; i < text.length; i++) {
+        result += String.fromCharCode(text.charCodeAt(i) - key);
+    }
+
+    document.getElementById("result").innerText = result;
+}
+</script>
+
+</body>
+</html>

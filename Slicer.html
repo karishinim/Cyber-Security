@@ -36,7 +36,7 @@ function checkEmail() {
 
     let safeDomains = ["gmail.com", "yahoo.com", "outlook.com"];
 
-    // Check domain
+
     if (!safeDomains.includes(domain)) {
         result.innerHTML = "Suspicious Domain";
         result.style.color = "orange";
@@ -46,7 +46,7 @@ function checkEmail() {
         result.style.color = "orange";
     } 
     else {
-        result.innerHTML = "Safe Email ✅";
+        result.innerHTML = "Safe Email";
         result.style.color = "green";
     }
 }

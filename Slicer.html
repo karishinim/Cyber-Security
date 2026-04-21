@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Email Slicer & Checker</title>
+    <style>
+        body { font-family: Arial; text-align: center; margin-top: 50px; }
+        input { padding: 10px; width: 250px; }
+        button { padding: 10px; }
+        #result { margin-top: 20px; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<h2>Email Slicer & Phishing Checker</h2>
+
+<input type="text" id="email" placeholder="Enter email">
+<br><br>
+<button onclick="checkEmail()">Check</button>
+
+<div id="result"></div>
+
+<script>
+function checkEmail() {
+    let email = document.getElementById("email").value;
+    let result = document.getElementById("result");
+
+    if (!email.includes("@")) {
+        result.innerHTML = "Invalid Email";
+        result.style.color = "red";
+        return;
+    }
+
+    let parts = email.split("@");
+    let username = parts[0];
+    let domain = parts[1];
+
+    let safeDomains = ["gmail.com", "yahoo.com", "outlook.com"];
+
+    // Check domain
+    if (!safeDomains.includes(domain)) {
+        result.innerHTML = "Suspicious Domain";
+        result.style.color = "orange";
+    } 
+    else if (/\d{3,}/.test(username)) {
+        result.innerHTML = "Medium Risk (Too many numbers)";
+        result.style.color = "orange";
+    } 
+    else {
+        result.innerHTML = "Safe Email ✅";
+        result.style.color = "green";
+    }
+}
+</script>
+
+</body>
+</html>
